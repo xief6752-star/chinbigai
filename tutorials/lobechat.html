@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>如何在 LobeChat 现代聊天面板中配置中转 API？ - AI-Relay Hub</title>
+  <meta name="description" content="带您玩转最美观的多模态客户端 LobeChat。一步步指导您如何配置第三方中转 API 密钥、扩展系统模型库、开启自定义助理。">
+  
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="../index.html" class="logo" id="nav-logo">
+        <i data-lucide="cpu"></i> AI-Relay Hub
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="../index.html#table-section">对比大表</a></li>
+        <li><a href="../index.html#tutorials-section" class="active">应用教程</a></li>
+        <li><a href="../index.html#footer-section">关于我们</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Article Body -->
+  <main class="container article-container">
+    <div class="article-header">
+      <a href="../index.html" class="back-link" id="btn-back">
+        <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> 返回首页
+      </a>
+      <h1 class="article-title">精细化配置：在 LobeChat 现代面板中对接中转 API</h1>
+      <div class="article-meta">
+        <span><i data-lucide="calendar" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i> 2026-05-19</span>
+        <span><i data-lucide="book-open" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i> 6 分钟阅读</span>
+        <span><i data-lucide="monitor" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i> LobeChat / 教程</span>
+      </div>
+    </div>
+
+    <article class="article-content">
+      <p>
+        如果说 NextChat 主打的是“轻量级”，那 <strong>LobeChat</strong> 毫无疑问就是目前的“颜值与功能担当”。LobeChat 拥有极佳的设计感，原生支持多模态（视觉解析、图片生成、语音交互），并拥有极其庞大的插件市场（Plugins）和助理市场（Agents）。
+      </p>
+      <p>
+        因为 LobeChat 几乎是为专业 AI 用户而设计的，所以在里面配置中转 API 会比 NextChat 多出更多精细化定制选项。下面为您提供详尽的图文指南。
+      </p>
+
+      <h2>第一步：定位到“语言模型”设置</h2>
+      <ol>
+        <li>启动您的 LobeChat（网页端或桌面端均可）。</li>
+        <li>点击界面左下角的 <strong>“设置 (齿轮图标)”</strong>。</li>
+        <li>在上方或左侧选项卡中选择 <strong>“语言模型 (Language Model)”</strong>。</li>
+      </ol>
+
+      <h2>第二步：配置兼容的 OpenAI 接口</h2>
+      <p>绝大部分中转 API 节点都基于标准 OpenAI 协议转发。我们在服务商列表中找到 <strong>“OpenAI”</strong>：</p>
+      <ol>
+        <li>点击右侧开关，将其状态切换为 <strong>“已启用 (Enabled)”</strong>。</li>
+        <li>在 <strong>“API Key”</strong> 输入框中填入从中转站（如 诗云 API、OpenRouter 等）获取的 `sk-` 密钥。</li>
+        <li>在下方展开的 <strong>“API 代理地址 (API Proxy Address)”</strong> 选项中，填入你的中转代理网址（切记必须以 `http` 或 `https` 开头，且**不要漏掉最后的 `/v1`**，例如 `https://api.shiyunapi.com/v1`）。</li>
+      </ol>
+
+      <h2>第三步：模型列表自定义（关键步）</h2>
+      <p>中转站通常支持极其丰富的特色模型（如最新的 DeepSeek V3、Gemini Pro 1.5），而 LobeChat 的默认展示模型比较局限。我们需要通过“自定义模型列表”进行丰富：</p>
+      <ol>
+        <li>在 OpenAI 设置下方找到 <strong>“自定义模型 (Custom Models)”</strong> 配置输入框。</li>
+        <li>
+          输入您期望启用但默认没有展示的模型代号，使用英文逗号分隔。例如：<br>
+          <code style="background: rgba(0,0,0,0.3); padding: 0.3rem 0.6rem; border-radius: 0.25rem; font-family: monospace; display: block; margin: 0.5rem 0;">
+            deepseek-chat,claude-3-5-sonnet-20241022,gpt-4o-mini
+          </code>
+        </li>
+        <li>点击保存，LobeChat 会自动到中转后台去拉取并高亮显示这些自定义模型。</li>
+      </ol>
+
+      <h2>第四步：测试连接与体验</h2>
+      <p>在输入框右侧一般会有一个 **“检查连接”**（Check Connectivity）按钮。点击如果显示绿色打勾，则说明网络和 API 密钥全部畅通无阻。</p>
+      <p>此时，你可以开启一个新的助手会话，点开底部的模型选择面板，即可看到刚才添加的自定义中转模型！配合 LobeChat 优秀的视觉解析和划词翻译插件，您的 AI 工作流体验将获得极大的质变。</p>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 AI-Relay Hub. 客观独立，用数据说话。</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>如何在 NextChat (ChatGPT Next Web) 中配置中转 API 密钥？ - AI-Relay Hub</title>
+  <meta name="description" content="一步步教您如何在最流行的 NextChat 客户端中替换自定义中转 API 接口地址与 Key，绕过网络阻碍，畅享极速大模型服务。">
+  
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="../index.html" class="logo" id="nav-logo">
+        <i data-lucide="cpu"></i> AI-Relay Hub
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">首页</a></li>
+        <li><a href="../index.html#table-section">对比大表</a></li>
+        <li><a href="../index.html#tutorials-section" class="active">应用教程</a></li>
+        <li><a href="../index.html#footer-section">关于我们</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Article Body -->
+  <main class="container article-container">
+    <div class="article-header">
+      <a href="../index.html" class="back-link" id="btn-back">
+        <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> 返回首页
+      </a>
+      <h1 class="article-title">手把手教您：在 NextChat 客户端中完美对接中转 API</h1>
+      <div class="article-meta">
+        <span><i data-lucide="calendar" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i> 2026-05-19</span>
+        <span><i data-lucide="book-open" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i> 5 分钟阅读</span>
+        <span><i data-lucide="monitor" style="width: 14px; height: 14px; display: inline; vertical-align: middle; margin-right: 4px;"></i> NextChat / 教程</span>
+      </div>
+    </div>
+
+    <article class="article-content">
+      <p>
+        <strong>NextChat (曾用名 ChatGPT Next Web)</strong> 是目前全网用户基数最大、最轻量级的开源大模型网页/桌面客户端之一。它具备极简的界面、支持本地数据存储以及强大的防爬能力。
+      </p>
+      <p>
+        由于 OpenAI 官方 API 接口在国内无法直连，绝大多数国内用户都在通过**中转站 API** 使用它。下面将教您如何用最简单的方式完成对接配置。
+      </p>
+
+      <h2>第一步：准备中转站基本参数</h2>
+      <p>在开始之前，请登录您的中转站后台（如 OpenRouter 或 诗云 API），在“API Keys”和“开发者文档”页面复制以下两个关键数据：</p>
+      <ol>
+        <li><strong>API 密钥 (API Key)：</strong> 通常以 `sk-` 开头的一长串乱码字符。</li>
+        <li><strong>接口代理地址 (Base URL)：</strong> 比如 OpenRouter 的是 `https://openrouter.ai/api/v1`，诗云的是 `https://api.shiyunapi.com/v1`。</li>
+      </ol>
+
+      <h2>第二步：打开 NextChat 设置面板</h2>
+      <ol>
+        <li>在浏览器中打开您的 NextChat 网页端，或者双击启动 NextChat 客户端。</li>
+        <li>点击左下角的 <strong>“设置 (Settings)”</strong>（齿轮图标）。</li>
+        <li>向下滚动，找到 <strong>“模型服务商 (Model Provider)”</strong> 这一栏。</li>
+      </ol>
+
+      <h2>第三步：填写自定义接口配置</h2>
+      <p>将服务商切换为 <strong>“OpenAI”</strong>（因为绝大多数中转站都兼容 OpenAI API 格式）：</p>
+      <ul>
+        <li><strong>接口地址 (Endpoint)：</strong> 将原本的 `https://api.openai.com` 删掉，替换为你从中转站复制的 **接口代理地址**（注意末尾通常带 `/v1`，视中转商要求而定）。</li>
+        <li><strong>API Key：</strong> 填入您的中转密钥。</li>
+      </ul>
+      
+      <div class="glass-card" style="padding: 1.5rem; margin: 1.5rem 0; border-color: rgba(6, 182, 212, 0.3);" id="tip-card">
+        <strong style="color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="lightbulb" style="width: 16px; height: 16px;"></i> 实用进阶技巧：自定义模型列表
+        </strong>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-secondary);">
+          中转站往往支持成百上千个模型，而 NextChat 默认列表只有官方那几个。您可以在设置的“自定义模型”一栏输入：<br>
+          <code style="background: rgba(0,0,0,0.3); padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-family: monospace; display: inline-block; margin-top: 0.25rem;">
+            +all, -gpt-3.5-turbo, +deepseek-chat, +anthropic/claude-3.5-sonnet
+          </code><br>
+          这能强制唤醒列表中未展现的模型。
+        </p>
+      </div>
+
+      <h2>第四步：新建聊天进行测试</h2>
+      <p>返回聊天主界面，新建一个对话，在模型下拉列表中选择你需要测试的模型（例如 `gpt-4o` 或 `claude-3-5-sonnet`），输入：</p>
+      <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color); padding: 1rem; border-radius: 0.5rem; font-family: monospace; font-size: 0.9rem; margin-bottom: 1.5rem;">
+        你好，请告诉我你当前的知识截止日期。
+      </div>
+      <p>如果能立刻收到高质量的流畅解答，说明您的中转 API 已经彻底配置成功了！</p>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 AI-Relay Hub. 客观独立，用数据说话。</p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
